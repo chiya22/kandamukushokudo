@@ -87,6 +87,9 @@
     #menu h2{font-size:28px !important;}
     #menu [style*="1fr 1fr"]{grid-template-columns:1fr !important;gap:40px !important;}
     #menu [style*="repeat(3, 1fr)"]{grid-template-columns:1fr !important;}
+    #menu .lunch-sets{grid-template-columns:1fr !important;}
+    #menu .lunch-set{grid-template-columns:1fr !important;}
+    #menu .lunch-set image-slot{min-height:180px !important;}
 
     /* ディナー */
     #dinner{padding:80px 20px !important;}
@@ -259,27 +262,23 @@
       <p style="font-size:13px;line-height:2;color:#6c685f;letter-spacing:0.04em;max-width:320px;">主菜と副菜を選ぶ、二十四節気の定食。<br>すべてご飯・味噌汁付きです。</p>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:14px;margin-bottom:56px;">
-      <image-slot id="lunch-1" src="assets/photos/lunch-1.webp" style="width:100%;height:220px;display:block;" shape="rounded" radius="4" placeholder="ランチ写真①をドロップ"></image-slot>
-      <image-slot id="lunch-2" src="assets/photos/lunch-2.webp" style="width:100%;height:220px;display:block;" shape="rounded" radius="4" placeholder="ランチ写真②をドロップ"></image-slot>
-      <image-slot id="lunch-3" src="assets/photos/lunch-3.webp" style="width:100%;height:220px;display:block;" shape="rounded" radius="4" placeholder="ランチ写真③をドロップ"></image-slot>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:26px;">
-      <div style="background:#faf6ec;border:1px solid rgba(4,74,116,0.14);border-radius:4px;padding:34px 30px;">
-        <h3 style="font-size:22px;font-weight:700;color:#054975;letter-spacing:0.04em;">一汁三菜盛り</h3>
-        <div style="font-size:13px;color:#6c685f;letter-spacing:0.04em;margin-top:9px;">主菜 1品 ＋ 副菜 2品</div>
-        <div style="display:flex;align-items:baseline;gap:3px;margin-top:22px;color:#054975;"><span style="font-size:32px;font-weight:700;letter-spacing:0.02em;">1,200</span><span style="font-size:14px;">円</span></div>
+    <div class="lunch-sets" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:40px;">
+      <div class="lunch-set" style="background:#faf6ec;border:1px solid rgba(4,74,116,0.14);border-radius:4px;display:grid;grid-template-columns:1fr 1.15fr;min-height:200px;">
+        <div style="padding:28px 24px;display:flex;flex-direction:column;justify-content:center;">
+          <h3 style="font-size:20px;font-weight:700;color:#054975;letter-spacing:0.04em;">一汁三菜盛り</h3>
+          <div style="font-size:12px;color:#6c685f;letter-spacing:0.04em;margin-top:8px;">主菜 1品 ＋ 副菜 2品</div>
+          <div style="display:flex;align-items:baseline;gap:3px;margin-top:18px;color:#054975;"><span style="font-size:28px;font-weight:700;letter-spacing:0.02em;">1,200</span><span style="font-size:13px;">円</span></div>
+        </div>
+        <image-slot id="lunch-sansai" src="assets/photos/lunch-sansai.jpg" style="width:100%;height:100%;min-height:200px;display:block;border-radius:0 4px 4px 0;" shape="rect" placeholder="写真をドロップ／クリックで入れ替え"></image-slot>
       </div>
-      <div style="background:#faf6ec;border:1px solid rgba(4,74,116,0.14);border-radius:4px;padding:34px 30px;">
-        <h3 style="font-size:22px;font-weight:700;color:#054975;letter-spacing:0.04em;">一汁四菜盛り</h3>
-        <div style="font-size:13px;color:#6c685f;letter-spacing:0.04em;margin-top:9px;">主菜 1品 ＋ 副菜 3品</div>
-        <div style="display:flex;align-items:baseline;gap:3px;margin-top:22px;color:#054975;"><span style="font-size:32px;font-weight:700;letter-spacing:0.02em;">1,400</span><span style="font-size:14px;">円</span></div>
-      </div>
-      <div style="position:relative;background:#054975;border:1px solid #054975;border-radius:4px;padding:34px 30px;box-shadow:0 12px 26px rgba(5,73,117,0.22);">
-        <span style="position:absolute;top:-11px;left:30px;background:#c8922e;color:#fff;font-size:11px;letter-spacing:0.16em;padding:4px 12px;border-radius:2px;">いちばん人気</span>
-        <h3 style="font-size:22px;font-weight:700;color:#faf6ec;letter-spacing:0.04em;">全種盛り</h3>
-        <div style="font-size:13px;color:#bdd3e1;letter-spacing:0.04em;margin-top:9px;">主菜 1品 ＋ 副菜 全種類</div>
-        <div style="display:flex;align-items:baseline;gap:3px;margin-top:22px;color:#fff;"><span style="font-size:32px;font-weight:700;letter-spacing:0.02em;">2,000</span><span style="font-size:14px;">円</span></div>
+      <div class="lunch-set" style="position:relative;background:#054975;border:1px solid #054975;border-radius:4px;display:grid;grid-template-columns:1fr 1.15fr;min-height:200px;box-shadow:0 12px 26px rgba(5,73,117,0.22);">
+        <span style="position:absolute;top:14px;left:24px;z-index:2;background:#c8922e;color:#fff;font-size:10px;letter-spacing:0.16em;padding:4px 10px;border-radius:2px;">いちばん人気</span>
+        <div style="padding:36px 24px 28px;display:flex;flex-direction:column;justify-content:center;">
+          <h3 style="font-size:20px;font-weight:700;color:#faf6ec;letter-spacing:0.04em;">全種盛り</h3>
+          <div style="font-size:12px;color:#bdd3e1;letter-spacing:0.04em;margin-top:8px;">主菜 1品 ＋ 副菜 全種類</div>
+          <div style="display:flex;align-items:baseline;gap:3px;margin-top:18px;color:#fff;"><span style="font-size:28px;font-weight:700;letter-spacing:0.02em;">2,000</span><span style="font-size:13px;">円</span></div>
+        </div>
+        <image-slot id="lunch-zenshu" src="assets/photos/lunch-zenshu.jpg" style="width:100%;height:100%;min-height:200px;display:block;border-radius:0 4px 4px 0;" shape="rect" placeholder="写真をドロップ／クリックで入れ替え"></image-slot>
       </div>
     </div>
 
@@ -304,7 +303,7 @@
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px 44px;">
       <sc-for list="{{ menu }}" as="m" hint-placeholder-count="4">
         <div style="display:flex;flex-direction:column;">
-          <image-slot id="{{ m.id }}" style="width:100%;height:248px;display:block;" shape="rounded" radius="3" placeholder="料理写真をドロップ"></image-slot>
+          <image-slot id="{{ m.id }}" src="{{ m.src }}" style="width:100%;height:248px;display:block;" shape="rounded" radius="3" placeholder="料理写真をドロップ"></image-slot>
           <div style="display:flex;align-items:baseline;gap:14px;margin-top:22px;">
             <span style="flex: none; width: 34px; height: 34px; border-radius: 50%; color: #faf6ec; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; background-color: #054975">{{ m.tag }}</span>
             <div>
@@ -648,10 +647,10 @@ class Component extends DCLogic {
     ];
     const current = byJp[selected];
     const menu = [
-      { id: 'menu-1', tag: '椀', name: '鱧と冬瓜の葛仕立て', reading: 'はも と とうがん', desc: '夏至の走り、淡白な鱧をやさしい葛のお椀で。冬瓜のとろみに出汁を含ませて。' },
-      { id: 'menu-2', tag: '菜', name: '焼き茄子の煮浸し', reading: 'やきなす の にびたし', desc: '香ばしく焼いた茄子を、冷たい一番出汁にひたして。新生姜を添えて涼やかに。' },
-      { id: 'menu-3', tag: '飯', name: 'とうもろこしの土鍋ごはん', reading: 'とうもろこし の どなべごはん', desc: '甘みの立つ夏のとうもろこしを、芯ごと土鍋で炊き込んで。' },
-      { id: 'menu-4', tag: '和', name: '枝豆と新生姜の白和え', reading: 'えだまめ と しんしょうが の しらあえ', desc: '採れたての枝豆に、新生姜の香りをそっと忍ばせて。' },
+      { id: 'menu-1', tag: '椀', name: '鱧と冬瓜の葛仕立て', reading: 'はも と とうがん', desc: '夏至の走り、淡白な鱧をやさしい葛のお椀で。冬瓜のとろみに出汁を含ませて。', src: 'assets/photos/menu-1.webp' },
+      { id: 'menu-2', tag: '菜', name: '焼き茄子の煮浸し', reading: 'やきなす の にびたし', desc: '香ばしく焼いた茄子を、冷たい一番出汁にひたして。新生姜を添えて涼やかに。', src: 'assets/photos/menu-2.webp' },
+      { id: 'menu-3', tag: '飯', name: 'とうもろこしの土鍋ごはん', reading: 'とうもろこし の どなべごはん', desc: '甘みの立つ夏のとうもろこしを、芯ごと土鍋で炊き込んで。', src: 'assets/photos/menu-3.webp' },
+      { id: 'menu-4', tag: '和', name: '枝豆と新生姜の白和え', reading: 'えだまめ と しんしょうが の しらあえ', desc: '採れたての枝豆に、新生姜の香りをそっと忍ばせて。', src: 'assets/photos/menu-4.webp' },
     ];
     const gallery = [
       { id: 'gal-1', label: '季節の一皿', ph: '料理写真', cls: 'gal-2x2', src: 'assets/photos/gal-1.webp' },
